@@ -4,7 +4,7 @@ export class ProjectController {
         this.projects = [];
     }
 
-    createProject(project) {
+    addProject(project) {
         this.projects.push(project);
     }
 
