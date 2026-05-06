@@ -19,7 +19,7 @@ export const load = (() => {
     });
     const addTaskDiv = document.createElement('div');
     addTaskDiv.innerHTML = '\
-    <input class=\'E=task-input\'></input><button>Add</button>\
+    <input class=\'task-input\'></input><button class=\'task-btn\'>Add</button>\
     ';
     main.appendChild(addTaskDiv);
 })()
