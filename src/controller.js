@@ -6,11 +6,12 @@ export class ProjectController {
 
     addProject(project) {
         this.projects.push(project);
+        return project;
     }
 
     deleteProject(project) {
         let deleteID = this.projects.findIndex(p => p.id === project.id);
-        this.projects.splice(deleteID, 1);
+        return (this.projects.splice(deleteID, 1))[0];
     }
 
     viewAllProjects() {

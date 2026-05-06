@@ -7,11 +7,12 @@ export class Project {
 
     addTask(task) {
         this.tasks.push(task);
+        return task
     }
 
     deleteTask(task) {
         let deleteID = this.tasks.findIndex(t => t.id === task.id);
-        this.tasks.splice(deleteID, 1);
+        return (this.tasks.splice(deleteID, 1))[0];
     }
 
     doTask(task) {
