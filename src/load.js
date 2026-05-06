@@ -17,4 +17,9 @@ export const load = (() => {
         taskTitle.innerText = task.title;
         main.appendChild(taskTitle);
     });
+    const addTaskDiv = document.createElement('div');
+    addTaskDiv.innerHTML = '\
+    <input class=\'E=task-input\'></input><button>Add</button>\
+    ';
+    main.appendChild(addTaskDiv);
 })()
