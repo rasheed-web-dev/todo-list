@@ -17,4 +17,20 @@ export class ProjectController {
     viewAllProjects() {
         return [...this.projects];
     }
+
+    addTaskToProject(task, project) {
+        project.addTask(task);
+    }
+
+    deleteTaskFromProject(task, project) {
+        project.deleteTask(task);
+    }
+
+    doTaskOfProject(task, project) {
+        project.doTask(task);
+    }
+
+    ViewTasksFromProject(project) {
+        project.viewAllTasks();
+    }
 }
