@@ -90,10 +90,22 @@ export function load() {
                 <input type="checkbox" name="task" data-task-id="${task.id}" id="${task.id}">
                 <label for="${task.id}">${task.title}<br> ${task.description}<br> Priority:${task.priority}<br></label>
                 <button>edit</button>
-                <button>delete</button>
             `;
+            const btn = document.createElement('button');
+            btn.innerText = 'delete';
+            btn.addEventListener('click', () => {
+                deleteTask(task);
+            })
+            li.appendChild(btn);
             list.appendChild(li);
         })
+    }
+
+    function deleteTask(task) {
+        console.log('----------------------------------------')
+        let active = getActiveProject();
+        controller.deleteTaskFromProject(task, active);
+        renderTasks();
     }
 
     taskSubmit.addEventListener('click', (event) => {
