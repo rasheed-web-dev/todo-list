@@ -91,18 +91,17 @@ export function load() {
                 <label for="${task.id}">${task.title}<br> ${task.description}<br> Priority:${task.priority}<br></label>
                 <button>edit</button>
             `;
-            const btn = document.createElement('button');
-            btn.innerText = 'delete';
-            btn.addEventListener('click', () => {
+            const deleteButton = document.createElement('button');
+            deleteButton.innerText = 'Delete';
+            deleteButton.addEventListener('click', () => {
                 deleteTask(task);
             })
-            li.appendChild(btn);
+            li.appendChild(deleteButton);
             list.appendChild(li);
         })
     }
 
     function deleteTask(task) {
-        console.log('----------------------------------------')
         let active = getActiveProject();
         controller.deleteTaskFromProject(task, active);
         renderTasks();
