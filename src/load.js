@@ -20,6 +20,7 @@ export function load() {
     const projectInput = document.querySelector('.new-project-input');
     const projectSubmit = document.querySelector('.new-project-btn');
     const projectTitle = document.querySelector('.project-title');
+    const taskSubmit = document.querySelector('.add-task-submit-button');
     renderProjects();
 
 
@@ -93,5 +94,23 @@ export function load() {
             `;
             list.appendChild(li);
         })
+    }
+
+    taskSubmit.addEventListener('click', (event) => {
+        event.preventDefault();
+        let active = getActiveProject();
+        const taskName = document.querySelector('.task-name-input').value;
+        const taskDescription = document.querySelector('.task-description-input').value;
+        const taskPriority = document.querySelector('.task-priority-input').value;
+        let t = new Task(taskName, taskDescription, 'today', taskPriority);
+        controller.addTaskToProject(t, active);
+        renderTasks();
+        clearAddTaskInputs();
+    })
+
+    function clearAddTaskInputs() {
+        document.querySelector('.task-name-input').value = null;
+        document.querySelector('.task-description-input').value = null;
+        document.querySelector('.task-priority-input').value = null;  
     }
 }
