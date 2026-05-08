@@ -15,12 +15,15 @@ export function load() {
     let task2 = new Task('task2', 'just another desc', 'now', 2);
     controller.addTaskToProject(task1, pro1);
     controller.addTaskToProject(task2, pro1);
-    
+
     const projectList = document.querySelector('.project-list');
     const projectInput = document.querySelector('.new-project-input');
     const projectSubmit = document.querySelector('.new-project-btn');
     const projectTitle = document.querySelector('.project-title');
     const taskSubmit = document.querySelector('.add-task-submit-button');
+    const closeBtn = document.querySelector('#closeBtn');
+    const editTaskButton = document.querySelector('#edit-submit-button');
+    let currentTask;
     renderProjects();
 
 
@@ -68,14 +71,14 @@ export function load() {
     function getActiveProject() {
         let active;
         projectList.querySelectorAll('li').forEach((li) => {
-                if (li.classList.contains('active')) {
-                    controller.viewAllProjects().forEach((pro) => {
-                        if (pro.id == li.dataset.id) {
-                            active = pro;
-                        }
-                    })
-                    
-                }
+            if (li.classList.contains('active')) {
+                controller.viewAllProjects().forEach((pro) => {
+                    if (pro.id == li.dataset.id) {
+                        active = pro;
+                    }
+                })
+
+            }
         })
         return active;
     }
@@ -89,13 +92,18 @@ export function load() {
             li.innerHTML = `
                 <input type="checkbox" name="task" data-task-id="${task.id}" id="${task.id}">
                 <label for="${task.id}">${task.title}<br> ${task.description}<br> Priority:${task.priority}<br></label>
-                <button>edit</button>
             `;
+            const editButton = document.createElement('button');
+            editButton.innerText = 'Edit';
+            editButton.addEventListener('click', () => {
+                editTask(task);
+            })
             const deleteButton = document.createElement('button');
             deleteButton.innerText = 'Delete';
             deleteButton.addEventListener('click', () => {
                 deleteTask(task);
             })
+            li.appendChild(editButton);
             li.appendChild(deleteButton);
             list.appendChild(li);
         })
@@ -122,6 +130,37 @@ export function load() {
     function clearAddTaskInputs() {
         document.querySelector('.task-name-input').value = null;
         document.querySelector('.task-description-input').value = null;
-        document.querySelector('.task-priority-input').value = null;  
+        document.querySelector('.task-priority-input').value = null;
     }
+
+    function editTask(task) {
+        currentTask = task;
+        const dialog = document.getElementById('taskDialog');
+        const editTitle = document.querySelector('#edit-title');
+        const editDescription = document.querySelector('#edit-description');
+        const editDueDate = document.querySelector('#edit-dueDate');
+        const editPriority = document.querySelector('#edit-priority');
+        editTitle.value = task.title;
+        editDescription.value = task.description;
+        editDueDate.value = task.dueDate;
+        editPriority.value = task.priority;
+        dialog.showModal();
+    }
+    
+    editTaskButton.addEventListener('click', () => {
+        const editTitle = document.querySelector('#edit-title');
+        const editDescription = document.querySelector('#edit-description');
+        const editDueDate = document.querySelector('#edit-dueDate');
+        const editPriority = document.querySelector('#edit-priority');
+        currentTask.title = editTitle.value;
+        currentTask.description = editDescription.value;
+        currentTask.dueDate = editDueDate.value;
+        currentTask.priority = editPriority.value;
+        renderTasks();
+    })
+
+    closeBtn.addEventListener('click', () => {
+        const dialog = document.getElementById('taskDialog');
+        dialog.close();
+    });
 }
