@@ -11,6 +11,10 @@ export function load() {
     controller.addProject(pro1);
     controller.addProject(pro2);
     controller.addProject(pro3);
+    let task1 = new Task('task1', 'just a desc', 'now', 3);
+    let task2 = new Task('task2', 'just another desc', 'now', 2);
+    controller.addTaskToProject(task1, pro1);
+    controller.addTaskToProject(task2, pro1);
     
     const projectList = document.querySelector('.project-list');
     const projectInput = document.querySelector('.new-project-input');
@@ -27,6 +31,7 @@ export function load() {
             e.target.classList.add('active');
         }
         setProjectTitle();
+        renderTasks()
     })
 
     projectSubmit.addEventListener('click', (e) => {
@@ -72,5 +77,21 @@ export function load() {
                 }
         })
         return active;
+    }
+
+    function renderTasks() {
+        let activeProject = getActiveProject();
+        const list = document.querySelector('.task-list');
+        list.innerHTML = '';
+        controller.viewTasksFromProject(activeProject).forEach((task) => {
+            const li = document.createElement('li');
+            li.innerHTML = `
+                <input type="checkbox" name="task" data-task-id="${task.id}" id="${task.id}">
+                <label for="${task.id}">${task.title}<br> ${task.description}<br> Priority:${task.priority}<br></label>
+                <button>edit</button>
+                <button>delete</button>
+            `;
+            list.appendChild(li);
+        })
     }
 }

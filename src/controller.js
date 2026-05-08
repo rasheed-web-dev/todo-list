@@ -30,7 +30,7 @@ export class ProjectController {
         project.doTask(task);
     }
 
-    ViewTasksFromProject(project) {
-        project.viewAllTasks();
+    viewTasksFromProject(project) {
+        return project.viewAllTasks();
     }
 }
