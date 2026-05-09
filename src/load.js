@@ -30,6 +30,7 @@ export function load() {
     const projectSubmit = document.querySelector('.new-project-btn');
     const projectDelete = document.querySelector('.delete-project-btn');
     const projectTitle = document.querySelector('.project-title');
+    const listSection = document.querySelector('.list-section');
     const taskList = document.querySelector('.task-list');
     const taskSubmit = document.querySelector('.add-task-submit-button');
     const closeBtn = document.querySelector('#closeBtn');
@@ -45,6 +46,7 @@ export function load() {
             })
             e.target.classList.add('active');
         }
+        listSection.classList.remove('hide');
         setProjectTitle();
         renderTasks()
     })
@@ -64,6 +66,7 @@ export function load() {
         e.preventDefault();
         let active = getActiveProject();
         controller.deleteProject(active);
+        listSection.classList.add('hide');
         renderProjects();
         renderTasks();
     })
