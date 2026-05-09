@@ -1,3 +1,4 @@
+import { format } from 'date-fns';
 import { ProjectController } from './controller.js';
 import { Project } from './project.js';
 import { Task } from './task.js';
@@ -11,8 +12,8 @@ export function load() {
     controller.addProject(pro1);
     controller.addProject(pro2);
     controller.addProject(pro3);
-    let task1 = new Task('task1', 'just a desc', 'now', 3);
-    let task2 = new Task('task2', 'just another desc', 'now', 2);
+    let task1 = new Task('task1', 'just a desc', new Date(), 3);
+    let task2 = new Task('task2', 'just another desc', new Date(), 2);
     controller.addTaskToProject(task1, pro1);
     controller.addTaskToProject(task2, pro1);
 
@@ -91,7 +92,7 @@ export function load() {
             const li = document.createElement('li');
             li.innerHTML = `
                 <input type="checkbox" name="task" data-task-id="${task.id}" id="${task.id}">
-                <label for="${task.id}">${task.title}<br> ${task.description}<br> Priority:${task.priority}<br></label>
+                <label for="${task.id}">${task.title}<br> ${task.description}<br> Priority:${task.priority}<br> Due: ${format(task.dueDate, 'MMMM, do')}<br></label>
             `;
             const editButton = document.createElement('button');
             editButton.innerText = 'Edit';
@@ -120,8 +121,9 @@ export function load() {
         let active = getActiveProject();
         const taskName = document.querySelector('.task-name-input').value;
         const taskDescription = document.querySelector('.task-description-input').value;
+        const taskDueDate = document.querySelector('.task-dueDate-input').value;
         const taskPriority = document.querySelector('.task-priority-input').value;
-        let t = new Task(taskName, taskDescription, 'today', taskPriority);
+        let t = new Task(taskName, taskDescription, taskDueDate, taskPriority);
         controller.addTaskToProject(t, active);
         renderTasks();
         clearAddTaskInputs();
@@ -130,6 +132,7 @@ export function load() {
     function clearAddTaskInputs() {
         document.querySelector('.task-name-input').value = null;
         document.querySelector('.task-description-input').value = null;
+        document.querySelector('.task-dueDate-input').value = null;
         document.querySelector('.task-priority-input').value = null;
     }
 
