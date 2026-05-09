@@ -20,6 +20,7 @@ export function load() {
     const projectList = document.querySelector('.project-list');
     const projectInput = document.querySelector('.new-project-input');
     const projectSubmit = document.querySelector('.new-project-btn');
+    const projectDelete = document.querySelector('.delete-project-btn');
     const projectTitle = document.querySelector('.project-title');
     const taskSubmit = document.querySelector('.add-task-submit-button');
     const closeBtn = document.querySelector('#closeBtn');
@@ -48,6 +49,14 @@ export function load() {
         controller.addProject(pro);
         renderProjects();
         projectInput.value = null;
+    })
+
+    projectDelete.addEventListener('click', (e) => {
+        e.preventDefault();
+        let active = getActiveProject();
+        controller.deleteProject(active);
+        renderProjects();
+        renderTasks();
     })
 
     function renderProjects() {
@@ -88,6 +97,9 @@ export function load() {
         let activeProject = getActiveProject();
         const list = document.querySelector('.task-list');
         list.innerHTML = '';
+        if (!activeProject) {
+            return;
+        }
         controller.viewTasksFromProject(activeProject).forEach((task) => {
             const li = document.createElement('li');
             li.innerHTML = `
