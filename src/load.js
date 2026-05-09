@@ -5,17 +5,25 @@ import { Task } from './task.js';
 
 
 export function load() {
-    let controller = new ProjectController();
-    let pro1 = new Project('one');
-    let pro2 = new Project('two');
-    let pro3 = new Project('three');
-    controller.addProject(pro1);
-    controller.addProject(pro2);
-    controller.addProject(pro3);
-    let task1 = new Task('task1', 'just a desc', new Date(), 3);
-    let task2 = new Task('task2', 'just another desc', new Date(), 2);
-    controller.addTaskToProject(task1, pro1);
-    controller.addTaskToProject(task2, pro1);
+    let controller;
+    const savedData = localStorage.getItem('todo.projects');
+
+    if (savedData) {
+        controller = makeOldController(savedData);
+    } else {
+        controller = new ProjectController();
+    }
+
+    // let pro1 = new Project('one');
+    // let pro2 = new Project('two');
+    // let pro3 = new Project('three');
+    // controller.addProject(pro1);
+    // controller.addProject(pro2);
+    // controller.addProject(pro3);
+    // let task1 = new Task('task1', 'just a desc', new Date(), 3);
+    // let task2 = new Task('task2', 'just another desc', new Date(), 2);
+    // controller.addTaskToProject(task1, pro1);
+    // controller.addTaskToProject(task2, pro1);
 
     const projectList = document.querySelector('.project-list');
     const projectInput = document.querySelector('.new-project-input');
@@ -72,6 +80,7 @@ export function load() {
             }
             projectList.appendChild(projectTitle);
         })
+        saveData()
     }
 
     function setProjectTitle() {
@@ -135,6 +144,7 @@ export function load() {
             li.appendChild(deleteButton);
             list.appendChild(li);
         })
+        saveData()
     }
 
     taskList.addEventListener('change', (e) => {
@@ -202,4 +212,37 @@ export function load() {
         const dialog = document.getElementById('taskDialog');
         dialog.close();
     });
+
+    function saveData() {
+        localStorage.setItem('todo.projects', JSON.stringify(controller));
+    }
+
+    function makeOldController(jsonString) {
+        const data = JSON.parse(jsonString);
+        const newController = new ProjectController();
+
+        newController.id = data.id;
+
+        newController.projects = data.projects.map(projData => {
+            const project = new Project(projData.title);
+            project.id = projData.id;
+            // because the id is generated, I had to reassign manually to keep the old one
+
+            project.tasks = projData.tasks.map(taskData => {
+                const task = new Task(
+                    taskData.title,
+                    taskData.description,
+                    new Date(taskData.dueDate),
+                    taskData.priority
+                );
+                task.id = taskData.id;
+                task.isDone = taskData.isDone;
+                return task;
+            });
+
+            return project;
+        });
+
+        return newController;
+    }
 }
