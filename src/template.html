@@ -41,7 +41,11 @@
             <input type="text" id="new-task" placeholder="task Name" class="task-name-input">
             <input type="text" placeholder="Description" class="task-description-input">
             <input type="date"  class="task-dueDate-input">
-            <input type="text" placeholder="Priority" class="task-priority-input">
+            <select class="task-priority-input" name="priority">
+                <option value="1">Low</option>
+                <option value="2">Medium</option>
+                <option value="3">High</option>
+            </select>
             <button type="submit" class="add-task-submit-button">Add</button>
         </form>
     </div>
