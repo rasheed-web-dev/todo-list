@@ -3,7 +3,9 @@
   https://www.joshwcomeau.com/css/custom-css-reset/
 */
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -22,31 +24,58 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-img, picture, video, canvas, svg {
+img,
+picture,
+video,
+canvas,
+svg {
   display: block;
   max-width: 100%;
 }
 
-input, button, textarea, select {
+input,
+button,
+textarea,
+select {
   font: inherit;
 }
 
-p, h1, h2, h3, h4, h5, h6 {
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   overflow-wrap: break-word;
 }
 
 p {
   text-wrap: pretty;
 }
-h1, h2, h3, h4, h5, h6 {
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   text-wrap: balance;
 }
 
-#root, #__next {
+#root,
+#__next {
   isolation: isolate;
 }
 
 /*------------ start of styles ------------*/
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
 
 .active {
   font-weight: 900;
@@ -56,6 +85,55 @@ h1, h2, h3, h4, h5, h6 {
   display: none;
 }
 
-.show {
+.projects-section {
+  border-bottom: 2px solid #ccc;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+}
+
+.project-list {
+  display: flex;
+  gap: 15px;
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+
+.project-list li {
+  cursor: pointer;
+  padding: 5px 10px;
+  border: 1px solid #000;
+}
+
+.project-list li.active {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+}
+
+.task-list li {
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid #eee;
+}
+
+form {
+  margin-top: 15px;
+}
+
+.add-task-form input,
+.add-task-form select {
   display: block;
+  margin-bottom: 5px;
+  width: 100%;
+  max-width: 300px;
+}
+
+dialog {
+  padding: 20px;
+  border: 1px solid #000;
 }
