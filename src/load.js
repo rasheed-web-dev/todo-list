@@ -181,7 +181,7 @@ export function load() {
     function clearAddTaskInputs() {
         document.querySelector('.task-name-input').value = null;
         document.querySelector('.task-description-input').value = null;
-        document.querySelector('.task-dueDate-input').value = null;
+        document.querySelector('.task-dueDate-input').value = format(new Date, 'yyyy-MM-dd');
         document.querySelector('.task-priority-input').value = null;
     }
 
@@ -194,7 +194,7 @@ export function load() {
         const editPriority = document.querySelector('#edit-priority');
         editTitle.value = task.title;
         editDescription.value = task.description;
-        editDueDate.value = task.dueDate;
+        editDueDate.value = format(task.dueDate, 'yyyy-MM-dd');
         editPriority.value = task.priority;
         dialog.showModal();
     }
