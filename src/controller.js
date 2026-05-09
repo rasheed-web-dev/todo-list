@@ -26,8 +26,8 @@ export class ProjectController {
         project.deleteTask(task);
     }
 
-    doTaskOfProject(task, project) {
-        project.doTask(task);
+    doUndoTaskOfProject(task, project) {
+        project.doUndoTask(task);
     }
 
     viewTasksFromProject(project) {

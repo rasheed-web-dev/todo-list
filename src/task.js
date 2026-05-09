@@ -8,7 +8,7 @@ export class Task {
         this.isDone = false;
     }
 
-    do() {
-        this.isDone = true;
+    doUndo() {
+        this.isDone = this.isDone === false ? true : false;
     }
 }

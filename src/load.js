@@ -22,6 +22,7 @@ export function load() {
     const projectSubmit = document.querySelector('.new-project-btn');
     const projectDelete = document.querySelector('.delete-project-btn');
     const projectTitle = document.querySelector('.project-title');
+    const taskList = document.querySelector('.task-list');
     const taskSubmit = document.querySelector('.add-task-submit-button');
     const closeBtn = document.querySelector('#closeBtn');
     const editTaskButton = document.querySelector('#edit-submit-button');
@@ -102,9 +103,21 @@ export function load() {
         }
         controller.viewTasksFromProject(activeProject).forEach((task) => {
             const li = document.createElement('li');
-            li.innerHTML = `
-                <input type="checkbox" name="task" data-task-id="${task.id}" id="${task.id}">
-                <label for="${task.id}">${task.title}<br> ${task.description}<br> Priority:${task.priority}<br> Due: ${format(task.dueDate, 'MMMM, do')}<br></label>
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.name = 'task';
+            checkbox.dataset.taskId = task.id;
+            checkbox.id = task.id;
+            if (task.isDone) {
+                checkbox.checked = true;
+            }
+            const label = document.createElement('label');
+            label.setAttribute('for', task.id);
+            label.innerHTML = `
+            ${task.title}<br> 
+            ${task.description}<br> 
+            Priority: ${task.priority}<br> 
+            Due: ${format(task.dueDate, 'MMMM, do')}<br>
             `;
             const editButton = document.createElement('button');
             editButton.innerText = 'Edit';
@@ -116,11 +129,22 @@ export function load() {
             deleteButton.addEventListener('click', () => {
                 deleteTask(task);
             })
+            li.appendChild(checkbox);
+            li.appendChild(label);
             li.appendChild(editButton);
             li.appendChild(deleteButton);
             list.appendChild(li);
         })
     }
+
+    taskList.addEventListener('change', (e) => {
+        if (e.target.tagName.toLowerCase() === 'input') {
+            let active = getActiveProject();
+            let currentTask = controller.viewTasksFromProject(active).find(t => t.id == e.target.dataset.taskId)
+            controller.doUndoTaskOfProject(currentTask, active);
+        }
+        renderTasks()
+    })
 
     function deleteTask(task) {
         let active = getActiveProject();
@@ -161,7 +185,7 @@ export function load() {
         editPriority.value = task.priority;
         dialog.showModal();
     }
-    
+
     editTaskButton.addEventListener('click', () => {
         const editTitle = document.querySelector('#edit-title');
         const editDescription = document.querySelector('#edit-description');

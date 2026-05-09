@@ -15,10 +15,10 @@ export class Project {
         return (this.tasks.splice(deleteID, 1))[0];
     }
 
-    doTask(task) {
+    doUndoTask(task) {
         let todo = this.tasks.find(t => t.id === task.id);
         if (todo) {
-            todo.do();
+            todo.doUndo();
         }
 
     }
